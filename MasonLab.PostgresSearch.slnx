@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.PostgresSearch/MasonLab.PostgresSearch.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.PostgresSearch.Tests/MasonLab.PostgresSearch.Tests.csproj" />
+  </Folder>
+</Solution>
