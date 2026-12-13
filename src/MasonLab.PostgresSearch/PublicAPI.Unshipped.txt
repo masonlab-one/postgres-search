@@ -1,0 +1,34 @@
+#nullable enable
+const MasonLab.PostgresSearch.SearchTerms.TrigramLength = 3 -> int
+MasonLab.PostgresSearch.ArabicScriptFolding
+MasonLab.PostgresSearch.PostgresSearchDbContextOptionsBuilderExtensions
+MasonLab.PostgresSearch.PostgresSearchExtensions
+MasonLab.PostgresSearch.SearchIndexBuilderExtensions
+MasonLab.PostgresSearch.SearchMatch<T>
+MasonLab.PostgresSearch.SearchMatch<T>.<Clone>$() -> MasonLab.PostgresSearch.SearchMatch<T>!
+MasonLab.PostgresSearch.SearchMatch<T>.Deconstruct(out T Row, out double Score) -> void
+MasonLab.PostgresSearch.SearchMatch<T>.Equals(MasonLab.PostgresSearch.SearchMatch<T>? other) -> bool
+MasonLab.PostgresSearch.SearchMatch<T>.Row.get -> T
+MasonLab.PostgresSearch.SearchMatch<T>.Row.init -> void
+MasonLab.PostgresSearch.SearchMatch<T>.Score.get -> double
+MasonLab.PostgresSearch.SearchMatch<T>.Score.init -> void
+MasonLab.PostgresSearch.SearchMatch<T>.SearchMatch(T Row, double Score) -> void
+MasonLab.PostgresSearch.SearchTerms
+MasonLab.PostgresSearch.SearchTerms.Folded.get -> string!
+MasonLab.PostgresSearch.SearchTerms.IsEmpty.get -> bool
+MasonLab.PostgresSearch.SearchTerms.IsShort.get -> bool
+MasonLab.PostgresSearch.SearchTerms.Limit.get -> int
+MasonLab.PostgresSearch.SearchTerms.SearchTerms(string! text, int limit) -> void
+MasonLab.PostgresSearch.SearchTerms.Text.get -> string!
+override MasonLab.PostgresSearch.SearchMatch<T>.Equals(object? obj) -> bool
+override MasonLab.PostgresSearch.SearchMatch<T>.GetHashCode() -> int
+override MasonLab.PostgresSearch.SearchMatch<T>.ToString() -> string!
+static MasonLab.PostgresSearch.ArabicScriptFolding.Fold(string! text) -> string!
+static MasonLab.PostgresSearch.ArabicScriptFolding.Sql(string! sqlExpression) -> string!
+static MasonLab.PostgresSearch.PostgresSearchDbContextOptionsBuilderExtensions.UsePostgresSearch(this Microsoft.EntityFrameworkCore.DbContextOptionsBuilder! optionsBuilder) -> Microsoft.EntityFrameworkCore.DbContextOptionsBuilder!
+static MasonLab.PostgresSearch.PostgresSearchDbContextOptionsBuilderExtensions.UsePostgresSearch<TContext>(this Microsoft.EntityFrameworkCore.DbContextOptionsBuilder<TContext!>! optionsBuilder) -> Microsoft.EntityFrameworkCore.DbContextOptionsBuilder<TContext!>!
+static MasonLab.PostgresSearch.PostgresSearchExtensions.SearchAsync<T, TResult>(this Microsoft.EntityFrameworkCore.DbContext! context, System.Linq.IQueryable<T!>! rows, MasonLab.PostgresSearch.SearchTerms! terms, System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! projection, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MasonLab.PostgresSearch.SearchMatch<TResult>!>!>!
+static MasonLab.PostgresSearch.SearchIndexBuilderExtensions.HasIdentifierIndex<T>(this Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<T!>! builder, System.Linq.Expressions.Expression<System.Func<T!, string?>!>! field) -> Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<T!>!
+static MasonLab.PostgresSearch.SearchIndexBuilderExtensions.HasSearchIndex<T>(this Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<T!>! builder, params System.Linq.Expressions.Expression<System.Func<T!, string?>!>![]! fields) -> Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<T!>!
+static MasonLab.PostgresSearch.SearchMatch<T>.operator !=(MasonLab.PostgresSearch.SearchMatch<T>? left, MasonLab.PostgresSearch.SearchMatch<T>? right) -> bool
+static MasonLab.PostgresSearch.SearchMatch<T>.operator ==(MasonLab.PostgresSearch.SearchMatch<T>? left, MasonLab.PostgresSearch.SearchMatch<T>? right) -> bool
