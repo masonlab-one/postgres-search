@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # One pull request a week for every NuGet update, so related bumps (xunit.v3 and its runner) land together.
+    groups:
+      nuget:
+        patterns: ["*"]
     ignore:
       # Each target framework pins its own major of the EF Core provider (8, 10, 11) in Directory.Packages.props.
       - dependency-name: Npgsql.EntityFrameworkCore.PostgreSQL
@@ -14,3 +18,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
