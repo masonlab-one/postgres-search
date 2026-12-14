@@ -24,7 +24,15 @@ internal static class SearchModel
     /// <summary>On a code-like property matched by value only.</summary>
     public const string Identifier = "MasonLab:PostgresSearch:Identifier";
 
+    /// <summary>The model name of the trigram index on an identifier; the database name is set by the convention.</summary>
+    public const string IdentifierIndexPrefix = "MasonLab:PostgresSearch:Identifier:";
+
+    /// <summary>The database name of an identifier's trigram index ends with this.</summary>
+    public const string IdentifierIndexSuffix = "_trigram";
+
     public static string FoldedProperty(string field) => field + "SearchFolded";
+
+    public static string IdentifierIndex(string field) => IdentifierIndexPrefix + field;
 
     /// <summary>The text fields, the folded columns they are matched on, and the identifiers of an entity type.</summary>
     public static SearchShape Shape(IEntityType entityType)
