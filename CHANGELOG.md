@@ -7,6 +7,19 @@ in `PublicAPI.*.txt`) needs a new major version. A change to the folding is call
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Fixed
+- `HasIdentifierIndex` on a property that has another index, such as a unique one, no longer turns that index into a
+  GIN index, which PostgreSQL refuses for unique indexes (`0A000: access method "gin" does not support unique
+  indexes`). The trigram index is now a separate index, whichever is declared first
+  ([#5](https://github.com/masonlab-one/postgres-search/issues/5)).
+
+### Changed
+- The trigram index of an identifier is named after the column's usual index name plus `_trigram` (for example
+  `ix_invoices_number_trigram`), so another index on the column keeps its usual name. **Migration:** an identifier
+  that had only the trigram index gets a migration that renames it; nothing is rebuilt.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
@@ -24,5 +37,6 @@ in `PublicAPI.*.txt`) needs a new major version. A change to the folding is call
 - Public API tracking (PublicApiAnalyzers), XML docs on every public member, Source Link, symbol packages (`.snupkg`),
   deterministic CI builds, package README and icon.
 
-[Unreleased]: https://github.com/masonlab-one/postgres-search/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/postgres-search/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/masonlab-one/postgres-search/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/masonlab-one/postgres-search/releases/tag/v0.1.0

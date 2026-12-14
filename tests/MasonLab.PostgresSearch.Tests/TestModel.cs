@@ -41,8 +41,17 @@ public sealed class SearchDbContext(DbContextOptions<SearchDbContext> options) :
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Person>().HasSearchIndex(x => x.Name, x => x.Email);
-        modelBuilder.Entity<Invoice>().HasIdentifierIndex(x => x.Number).HasSearchIndex(x => x.Customer);
-        modelBuilder.Entity<Coupon>().HasIdentifierIndex(x => x.Code);
+        // Codes are usually unique: one unique index declared before HasIdentifierIndex, one after.
+        modelBuilder.Entity<Invoice>(invoice =>
+        {
+            invoice.HasIndex(x => x.Number).IsUnique();
+            invoice.HasIdentifierIndex(x => x.Number).HasSearchIndex(x => x.Customer);
+        });
+        modelBuilder.Entity<Coupon>(coupon =>
+        {
+            coupon.HasIdentifierIndex(x => x.Code);
+            coupon.HasIndex(x => x.Code).IsUnique();
+        });
     }
 
     /// <summary>Options for a context; <paramref name="snakeCase"/> uses EFCore.NamingConventions as most apps do.</summary>

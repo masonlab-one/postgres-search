@@ -52,8 +52,9 @@ public static class SearchIndexBuilderExtensions
 
     /// <summary>
     /// Makes a code (an invoice number, a slug, a reference) searchable by value: whole, prefix or substring from three
-    /// characters, never by similarity, so <c>INV-000002</c> never finds <c>INV-000001</c>. The column gets a
-    /// <c>pg_trgm</c> GIN index and stays out of the full-text vector.
+    /// characters, never by similarity, so <c>INV-000002</c> never finds <c>INV-000001</c>. The column gets its own
+    /// <c>pg_trgm</c> GIN index, named after the column's usual index name plus <c>_trigram</c> and separate from any
+    /// other index on it (such as a unique one), and stays out of the full-text vector.
     /// </summary>
     /// <typeparam name="T">The entity type.</typeparam>
     /// <param name="builder">The entity's builder.</param>
@@ -66,18 +67,22 @@ public static class SearchIndexBuilderExtensions
         ArgumentNullException.ThrowIfNull(field);
         var name = PropertyName(field);
         builder.Property(field).HasAnnotation(SearchModel.Identifier, true);
-        builder.HasTrigramIndex(name);
+
+        // Named, so it is a separate index: an unnamed HasIndex(name) would return (and turn into GIN) any other index
+        // the property already has, such as a unique one.
+        builder.HasTrigramIndex(name, SearchModel.IdentifierIndex(name));
         return builder;
     }
 
-    private static void HasTrigramIndex<T>(this EntityTypeBuilder<T> builder, string property)
+    private static void HasTrigramIndex<T>(this EntityTypeBuilder<T> builder, string property, string? indexName = null)
         where T : class
     {
         var model = builder.Metadata.Model;
         // unaccent folds Latin accents when hits are ranked; it is not immutable, so it cannot be indexed.
         model.SetAnnotation("Npgsql:PostgresExtension:pg_trgm", ",,");
         model.SetAnnotation("Npgsql:PostgresExtension:unaccent", ",,");
-        builder.HasIndex(property).HasMethod("gin").HasOperators("gin_trgm_ops");
+        var index = indexName is null ? builder.HasIndex(property) : builder.HasIndex([property], indexName);
+        index.HasMethod("gin").HasOperators("gin_trgm_ops");
     }
 
     private static string PropertyName<T>(Expression<Func<T, string?>> field) =>

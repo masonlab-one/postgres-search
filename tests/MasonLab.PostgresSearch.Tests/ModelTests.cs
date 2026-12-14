@@ -55,6 +55,32 @@ public class ModelTests
         Assert.Null(Entity<Coupon>(snakeCase: true).FindProperty("SearchVector"));
     }
 
+    [Theory]
+    [InlineData(true, "ix_invoices_number", "ix_coupons_code")]
+    [InlineData(false, "IX_Invoices_Number", "IX_Coupons_Code")]
+    public void An_identifier_with_a_unique_index_keeps_it_and_gets_a_separate_trigram_index(
+        bool snakeCase, string invoiceIndex, string couponIndex)
+    {
+        // The test model declares the unique index before HasIdentifierIndex on Invoice and after it on Coupon.
+        AssertSeparate(Entity<Invoice>(snakeCase), nameof(Invoice.Number), invoiceIndex);
+        AssertSeparate(Entity<Coupon>(snakeCase), nameof(Coupon.Code), couponIndex);
+
+        static void AssertSeparate(IEntityType entityType, string property, string name)
+        {
+            var indexes = entityType.GetIndexes().Where(i => i.Properties.Single().Name == property).ToList();
+            Assert.Equal(2, indexes.Count);
+
+            var unique = Assert.Single(indexes, i => i.IsUnique);
+            Assert.Equal(name, unique.GetDatabaseName());
+            Assert.Null(unique.FindAnnotation("Npgsql:IndexMethod"));
+
+            var trigram = Assert.Single(indexes, i => !i.IsUnique);
+            Assert.Equal(name + "_trigram", trigram.GetDatabaseName());
+            Assert.Equal("gin", trigram.FindAnnotation("Npgsql:IndexMethod")?.Value);
+            Assert.Equal(["gin_trgm_ops"], (string[])trigram.FindAnnotation("Npgsql:IndexOperators")!.Value!);
+        }
+    }
+
     [Fact]
     public void The_pg_trgm_and_unaccent_extensions_are_enabled()
     {
