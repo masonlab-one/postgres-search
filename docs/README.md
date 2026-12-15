@@ -20,9 +20,7 @@ step to its flow page; every page ends with links to the previous and next page 
 | 7 | [Architecture](architecture.md) | The types, where they plug into EF Core, and how they depend on each other. |
 | 8 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on nuget.org. |
 
-How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/postgres-search#readme)
-has the short pitch and quick reference.
+## Terms
 
 - **Text field:** a property searched as words (`Name`, `City`). Declared with `HasSearchIndex`.
 - **Identifier:** a code matched by value only (`AccountNumber`, `INV-0042`). Declared with `HasIdentifierIndex`.
