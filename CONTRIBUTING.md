@@ -21,7 +21,7 @@ See [SECURITY.md](https://github.com/masonlab-one/postgres-search/blob/main/SECU
 
 ## Build and test
 
-You need the .NET 11 SDK (it builds the .NET 8 and 10 targets too) and a PostgreSQL 12+ server the tests can create
+You need the .NET 11 SDK (it builds the .NET 10 target too) and a PostgreSQL 12+ server the tests can create
 databases on. Point them at it:
 
 ```sh

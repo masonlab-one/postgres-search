@@ -5,7 +5,7 @@
 [![CI](https://github.com/masonlab-one/postgres-search/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/postgres-search/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/vpre/MasonLab.PostgresSearch?label=NuGet)](https://www.nuget.org/packages/MasonLab.PostgresSearch)
 [![NuGet downloads](https://img.shields.io/nuget/dt/MasonLab.PostgresSearch?label=downloads)](https://www.nuget.org/packages/MasonLab.PostgresSearch)
-[![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/postgres-search#licence)
 
 Search-box and command-palette search for EF Core on PostgreSQL that works for Urdu and Arabic as well as English. No
@@ -32,7 +32,7 @@ search misses them. This package folds them to one form on both sides, in the st
 dotnet add package MasonLab.PostgresSearch --prerelease
 ```
 
-Targets .NET 8, 10 and 11 with the matching `Npgsql.EntityFrameworkCore.PostgreSQL`. Needs PostgreSQL 12 or later, with
+Targets .NET 10 and 11 with the matching `Npgsql.EntityFrameworkCore.PostgreSQL`. Needs PostgreSQL 12 or later, with
 the `pg_trgm` and `unaccent` extensions (both ship with PostgreSQL and are available on Azure, AWS RDS, Google Cloud SQL,
 Supabase and Neon).
 
