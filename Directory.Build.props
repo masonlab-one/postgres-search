@@ -15,7 +15,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/masonlab-one/postgres-search</PackageProjectUrl>
     <PackageReleaseNotes>https://github.com/masonlab-one/postgres-search/blob/main/CHANGELOG.md</PackageReleaseNotes>
-    <!-- Source Link (built into the .NET 8+ SDK), symbols and reproducible builds. -->
+    <!-- Source Link (built into the .NET SDK), symbols and reproducible builds. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
