@@ -4,6 +4,58 @@ _Step 2 of 8 in the [reading order](../README.md#reading-order)._
 
 What `HasSearchIndex`, `HasIdentifierIndex` and `UsePostgresSearch` add to the EF Core model.
 
+## Example
+
+The entity, its configuration, the `DbContext` registration and the design-time factory that `dotnet ef` uses. All
+four are needed: the factory is what makes the migration see the search columns.
+
+```csharp
+using MasonLab.PostgresSearch;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<AppDbContext>(options => options
+    .UseNpgsql(builder.Configuration.GetConnectionString("App"))
+    .UsePostgresSearch());
+
+var app = builder.Build();
+app.Run();
+
+public sealed class Customer
+{
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public Guid TenantId { get; set; }
+    public string Name { get; set; } = "";
+    public string? City { get; set; }
+    public string? Email { get; set; }
+    public string AccountNumber { get; set; } = "";
+    public bool Archived { get; set; }
+}
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<Customer> Customers => Set<Customer>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Customer>()
+            .HasSearchIndex(c => c.Name, c => c.City, c => c.Email)  // words, prefixes and typos
+            .HasIdentifierIndex(c => c.AccountNumber);                // matched by value: "INV-0042", "0042"
+    }
+}
+
+// Used by `dotnet ef migrations add`. Without UsePostgresSearch here, the migration has no search columns.
+public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
+{
+    public AppDbContext CreateDbContext(string[] args) => new(new DbContextOptionsBuilder<AppDbContext>()
+        .UseNpgsql("Host=localhost;Database=app;Username=postgres;Password=postgres")
+        .UsePostgresSearch()
+        .Options);
+}
+```
+
 ## When it runs
 
 When EF Core builds the model for a `DbContext` type: once per process at run time, and at design time when you add a
