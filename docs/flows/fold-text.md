@@ -5,6 +5,39 @@ _Step 4 of 8 in the [reading order](../README.md#reading-order)._
 The same Urdu or Arabic word arrives in several spellings depending on the keyboard, the source and the digits used.
 Folding maps them to one form, so they match.
 
+## Example
+
+Folding in your own code, so a value you compare or store agrees with what the search does.
+
+```csharp
+using MasonLab.PostgresSearch;
+
+// .NET: the same form the stored columns and the search text use.
+Console.WriteLine(ArabicScriptFolding.Fold("علي"));          // علی
+Console.WriteLine(ArabicScriptFolding.Fold("مُحَمَّد"));      // محمد
+Console.WriteLine(ArabicScriptFolding.Fold("كراچى"));        // کراچی
+Console.WriteLine(ArabicScriptFolding.Fold("فاطمه"));        // فاطمہ
+Console.WriteLine(ArabicScriptFolding.Fold("INV-۰۰۴۲"));     // INV-0042
+Console.WriteLine(ArabicScriptFolding.Fold("علی") == ArabicScriptFolding.Fold("علي")); // True
+
+// SQL: wrap any expression, for example in a raw query or your own generated column.
+string sql = ArabicScriptFolding.Sql("\"Name\"");
+Console.WriteLine(sql.Length > 0 && sql.StartsWith("translate(", StringComparison.Ordinal)); // True
+
+// What the search did with the text the user typed:
+var terms = new SearchTerms("  علي رضا ", limit: 10);
+Console.WriteLine($"'{terms.Folded}' short: {terms.IsShort}"); // 'علی رضا' short: False
+```
+
+A generated column of your own that must match the search, in a migration:
+
+```csharp
+// fragment: inside OnModelCreating
+modelBuilder.Entity<Customer>()
+    .Property<string>("FoldedCity")
+    .HasComputedColumnSql(ArabicScriptFolding.Sql("coalesce(\"City\", '')"), stored: true);
+```
+
 ## Where folding happens
 
 ```mermaid

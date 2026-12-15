@@ -4,6 +4,95 @@ _Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
 What `SearchAsync(rows, terms, projection)` does, from the text the user typed to a ranked list.
 
+## Example
+
+A complete program: it creates the table, adds Urdu, Arabic-keyboard and English names, and runs the searches a
+search box sends. It needs a PostgreSQL server (12 or later); the connection string is at the top.
+
+```csharp
+using MasonLab.PostgresSearch;
+using Microsoft.EntityFrameworkCore;
+
+const string connectionString = "Host=localhost;Database=search_demo;Username=postgres;Password=postgres";
+
+var options = new DbContextOptionsBuilder<AppDbContext>()
+    .UseNpgsql(connectionString)
+    .UsePostgresSearch()
+    .Options;
+
+await using var db = new AppDbContext(options);
+await db.Database.EnsureDeletedAsync();
+await db.Database.EnsureCreatedAsync();   // demo only; use migrations in an app
+
+var tenant = Guid.NewGuid();
+db.Customers.AddRange(
+    new Customer { TenantId = tenant, Name = "علی رضا", City = "لاہور", AccountNumber = "INV-0042" },
+    new Customer { TenantId = tenant, Name = "مُحَمَّد اکرم", City = "کراچی", AccountNumber = "INV-0043" },
+    new Customer { TenantId = tenant, Name = "Sophia Hale", City = "Karachi", AccountNumber = "INV-0100" },
+    new Customer { TenantId = tenant, Name = "José Álvarez", City = "Islamabad", AccountNumber = "INV-0101" },
+    new Customer { TenantId = Guid.NewGuid(), Name = "Ali Raza", City = "Lahore", AccountNumber = "INV-0042" });
+await db.SaveChangesAsync();
+
+foreach (var text in new[] { "علي رضا", "محمد", "كراچى", "Sophia Hlae", "jose alv", "۰۰۴۲", "x" })
+{
+    // Your own filter first: the search never sees other tenants' rows.
+    var visible = db.Customers.Where(c => c.TenantId == tenant && !c.Archived);
+
+    var hits = await db.SearchAsync(
+        visible,
+        new SearchTerms(text, limit: 5),
+        c => new CustomerHit(c.Id, c.Name, c.City));
+
+    Console.WriteLine($"{text,-12} -> " + string.Join(", ", hits.Select(h => $"{h.Row.Name} ({h.Score:0.00})")));
+}
+
+public sealed record CustomerHit(Guid Id, string Name, string? City);
+
+public sealed class Customer
+{
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public Guid TenantId { get; set; }
+    public string Name { get; set; } = "";
+    public string? City { get; set; }
+    public string AccountNumber { get; set; } = "";
+    public bool Archived { get; set; }
+}
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<Customer> Customers => Set<Customer>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
+        modelBuilder.Entity<Customer>()
+            .HasSearchIndex(c => c.Name, c => c.City)
+            .HasIdentifierIndex(c => c.AccountNumber);
+}
+```
+
+Output (`۰۰۴۲` matches the account number `INV-0042` as an identifier; a one-letter search returns nothing):
+
+```text
+علي رضا      -> علی رضا (4.10)
+محمد         -> مُحَمَّد اکرم (2.06)
+كراچى        -> مُحَمَّد اکرم (4.06)
+Sophia Hlae  -> Sophia Hale (0.67)
+jose alv     -> José Álvarez (0.89)
+۰۰۴۲         -> علی رضا (10.00)
+x            ->
+```
+
+In an ASP.NET Core app the same call sits in an endpoint:
+
+```csharp
+// fragment: inside Program.cs, with AppDbContext registered as in Declare search indexes
+app.MapGet("/customers/search", async (string q, AppDbContext db, ICurrentTenant tenant, CancellationToken ct) =>
+    await db.SearchAsync(
+        db.Customers.Where(c => c.TenantId == tenant.Id && !c.Archived),
+        new SearchTerms(q, limit: 10),
+        c => new CustomerHit(c.Id, c.Name, c.City),
+        ct));
+```
+
 ## Flow
 
 ```mermaid

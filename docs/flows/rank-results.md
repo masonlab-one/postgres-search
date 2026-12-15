@@ -4,6 +4,76 @@ _Step 6 of 8 in the [reading order](../README.md#reading-order)._
 
 How `SearchAsync` scores each row, and how to merge results from different entity types into one list.
 
+## Example
+
+One command palette over two entity types: run one search per type with the same `SearchTerms`, then merge by score.
+
+```csharp
+using MasonLab.PostgresSearch;
+using Microsoft.EntityFrameworkCore;
+
+var options = new DbContextOptionsBuilder<AppDbContext>()
+    .UseNpgsql("Host=localhost;Database=palette_demo;Username=postgres;Password=postgres")
+    .UsePostgresSearch()
+    .Options;
+
+await using var db = new AppDbContext(options);
+await db.Database.EnsureDeletedAsync();
+await db.Database.EnsureCreatedAsync();
+
+db.Customers.AddRange(new Customer { Name = "Karachi Traders" }, new Customer { Name = "Kamran Ahmed" });
+db.Invoices.AddRange(new Invoice { Number = "INV-2026-0042", Note = "Karachi warehouse" }, new Invoice { Number = "INV-2026-0043" });
+await db.SaveChangesAsync();
+
+var terms = new SearchTerms("karachi", limit: 5);
+
+var customers = await db.SearchAsync(db.Customers, terms, c => new PaletteHit("Customer", c.Id, c.Name));
+var invoices = await db.SearchAsync(db.Invoices, terms, i => new PaletteHit("Invoice", i.Id, i.Number));
+
+var palette = customers.Concat(invoices)
+    .OrderByDescending(m => m.Score)   // the scale is the same for every entity type
+    .Take(terms.Limit);
+
+foreach (var (hit, score) in palette)
+{
+    Console.WriteLine($"{score:0.00}  {hit.Kind,-8} {hit.Title}");
+}
+
+public sealed record PaletteHit(string Kind, Guid Id, string Title);
+
+public sealed class Customer
+{
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public string Name { get; set; } = "";
+}
+
+public sealed class Invoice
+{
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public string Number { get; set; } = "";
+    public string? Note { get; set; }
+}
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<Invoice> Invoices => Set<Invoice>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Customer>().HasSearchIndex(c => c.Name);
+        modelBuilder.Entity<Invoice>().HasSearchIndex(i => i.Note).HasIdentifierIndex(i => i.Number);
+    }
+}
+```
+
+Output:
+
+```text
+2.06  Customer Karachi Traders
+2.06  Invoice  INV-2026-0042
+```
+
 ## Score of one row
 
 ```mermaid

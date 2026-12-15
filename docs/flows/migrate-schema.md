@@ -5,6 +5,56 @@ _Step 3 of 8 in the [reading order](../README.md#reading-order)._
 What `dotnet ef migrations add` produces for the model described in
 [Declare search indexes](declare-search-indexes.md), and what PostgreSQL does with it.
 
+## Example
+
+With the model from [Declare search indexes](declare-search-indexes.md), create and apply the migration:
+
+```bash
+dotnet tool install --global dotnet-ef
+dotnet ef migrations add AddCustomerSearch
+dotnet ef database update            # or: dotnet ef migrations bundle, then run ./efbundle in your pipeline
+```
+
+To apply pending migrations when the app starts (fine for small apps; large tables are better migrated in a release
+step because of the table rewrite below):
+
+```csharp
+using MasonLab.PostgresSearch;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<AppDbContext>(options => options
+    .UseNpgsql(builder.Configuration.GetConnectionString("App"))
+    .UsePostgresSearch());
+
+var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync(); // creates pg_trgm and unaccent, the folded columns and the GIN indexes
+}
+
+app.Run();
+
+public sealed class Customer
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; } = "";
+    public string? City { get; set; }
+}
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+{
+    public DbSet<Customer> Customers => Set<Customer>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
+        modelBuilder.Entity<Customer>().HasSearchIndex(c => c.Name, c => c.City);
+}
+```
+
+To see the SQL before running it, use `dotnet ef migrations script --idempotent`.
+
 ## What the migration contains
 
 For an entity declared as:
