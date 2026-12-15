@@ -5,6 +5,12 @@ _Step 1 of 8 in the [reading order](README.md#reading-order)._
 Start here. This page takes one entity from install to a working search box, and links each step to the page that
 explains it in depth. Read it top to bottom once; then use the flow pages as reference.
 
+## Requirements
+
+- .NET 10 or .NET 11 with EF Core and `Npgsql.EntityFrameworkCore.PostgreSQL` (10 or 11, to match).
+- PostgreSQL 12 or later. The `pg_trgm` and `unaccent` extensions ship with PostgreSQL; the role that runs
+  migrations must be allowed to create them.
+
 ## The journey
 
 ```mermaid
@@ -76,8 +82,7 @@ Details: [Rank results](flows/rank-results.md).
 
 ## Where to go next
 
-- How the pieces fit: [Architecture](architecture.md).
-- Shipping a change to the package itself: [Release a version](flows/release.md).
+- Every public type in one place: [API reference](reference.md).
 
 ---
 

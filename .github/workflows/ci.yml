@@ -18,6 +18,10 @@ jobs:
       POSTGRES_SEARCH_TEST_CONNECTION: Host=localhost;Username=postgres;Password=postgres
     steps:
       - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q "<PackageProjectUrl>https://docs.masonlab.one/packages/postgres-search/</PackageProjectUrl>" Directory.Build.props || { echo "::error::PackageProjectUrl in Directory.Build.props must be https://docs.masonlab.one/packages/postgres-search/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/postgres-search/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/postgres-search/"; exit 1; }
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |

@@ -34,9 +34,9 @@ sequenceDiagram
     Ext->>M: annotate AccountNumber as Identifier
     Ext->>M: named GIN trigram index on AccountNumber
 
-    UPS->>Conv: register SearchConventionSetPlugin
-    Conv->>M: IdentifierIndexNameConvention (first)
-    Conv->>M: SearchColumnsConvention (last)
+    UPS->>Conv: add the search conventions
+    Conv->>M: name identifier indexes (first)
+    Conv->>M: write the computed column SQL (last)
 ```
 
 1. **`HasSearchIndex(fields...)`** must be called once per entity with every text field. A second call throws, as
@@ -49,13 +49,12 @@ sequenceDiagram
    itself. The index is created with its own name so that it never takes over another index on the same property,
    such as a unique one.
 3. Both calls enable the `pg_trgm` and `unaccent` extensions on the model.
-4. **`UsePostgresSearch()`** adds `PostgresSearchOptionsExtension` to the DbContext options. It is not a database
-   provider; it only registers `SearchConventionSetPlugin`.
+4. **`UsePostgresSearch()`** adds the search conventions to the DbContext options. It is not a database provider.
 5. At the end of model building:
-   - `IdentifierIndexNameConvention` runs first among finalizing conventions, before EF Core numbers duplicate index
+   - Identifier index naming runs first among finalizing conventions, before EF Core numbers duplicate index
      names. It appends `_trigram` to the identifier index's database name. If a naming plugin (such as
      EFCore.NamingConventions) already rewrote the name, it keeps that and only adds the suffix.
-   - `SearchColumnsConvention` runs last, after column names are final, and writes the computed SQL described in
+   - The column SQL is written last, after column names are final, and writes the computed SQL described in
      [Migrate the schema](migrate-schema.md).
 
 ## Failure modes

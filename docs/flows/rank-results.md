@@ -65,4 +65,4 @@ Scores are comparable across entities, not across different search texts.
 <!-- nav -->
 - Previous: [Run a search](run-search.md)
 - [Documentation home](../README.md)
-- Next: [Architecture](../architecture.md)
+- Next: [API reference](../reference.md)

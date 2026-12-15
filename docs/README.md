@@ -17,8 +17,8 @@ step to its flow page; every page ends with links to the previous and next page 
 | 4 | [Fold Arabic-script text](flows/fold-text.md) | How spelling variants become one form, in C# and in SQL. |
 | 5 | [Run a search](flows/run-search.md) | `SearchAsync` from search text to ranked rows, including the typo pass. |
 | 6 | [Rank results](flows/rank-results.md) | How scores are computed, and how to merge results from several entity types. |
-| 7 | [Architecture](architecture.md) | The types, where they plug into EF Core, and how they depend on each other. |
-| 8 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on nuget.org. |
+| 7 | [API reference](reference.md) | Every public type, setting and option in one place, and the behaviour you can rely on. |
+| 8 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the errors people hit first, and answers to common questions. |
 
 ## Terms
 

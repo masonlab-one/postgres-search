@@ -12,15 +12,15 @@ sequenceDiagram
     participant App as Your code
     participant ST as SearchTerms
     participant SA as SearchAsync
-    participant SM as SearchModel.Shape
-    participant SQ as SearchQuery
+    participant SM as Search model
+    participant SQ as Query builder
     participant PG as PostgreSQL
 
     App->>ST: new SearchTerms(text, limit)
     ST->>ST: trim, fold, escape %, _ and \
     ST->>ST: build words query (last word as prefix) and typo prefix
     App->>SA: SearchAsync(filtered rows, terms, projection)
-    SA->>SM: Shape(entity type)
+    SA->>SM: fields of the entity type
     SM-->>SA: text fields and identifiers (or throws if none)
     alt empty text, or short text with identifiers only
         SA-->>App: empty list

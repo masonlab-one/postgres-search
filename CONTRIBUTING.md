@@ -35,6 +35,8 @@ The build treats warnings as errors, and `dotnet format --verify-no-changes` mus
 
 ## Releasing (maintainers)
 
+The full release flow, with the checks each step runs, is in [RELEASING.md](https://github.com/masonlab-one/postgres-search/blob/main/RELEASING.md).
+
 1. Move every line from `PublicAPI.Unshipped.txt` into `PublicAPI.Shipped.txt` (keep the `#nullable enable` header in
    both). Previews before 1.0.0 may keep them unshipped.
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the new version and date, and add a fresh `[Unreleased]` section.
