@@ -13,7 +13,7 @@
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/masonlab-one/postgres-search</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/masonlab-one/postgres-search</PackageProjectUrl>
+    <PackageProjectUrl>https://docs.masonlab.one/packages/postgres-search/</PackageProjectUrl>
     <PackageReleaseNotes>https://github.com/masonlab-one/postgres-search/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <!-- Source Link (built into the .NET SDK), symbols and reproducible builds. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

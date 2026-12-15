@@ -7,6 +7,7 @@
 [![NuGet downloads](https://img.shields.io/nuget/dt/MasonLab.PostgresSearch?label=downloads)](https://www.nuget.org/packages/MasonLab.PostgresSearch)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/postgres-search#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/postgres-search/)
 
 Search-box and command-palette search for EF Core on PostgreSQL that works for Urdu and Arabic as well as English. No
 search server: trigram and full-text GIN indexes, declared in your EF Core model.
@@ -29,7 +30,7 @@ search misses them. This package folds them to one form on both sides, in the st
 ## Install
 
 ```bash
-dotnet add package MasonLab.PostgresSearch --prerelease
+dotnet add package MasonLab.PostgresSearch
 ```
 
 Targets .NET 10 and 11 with the matching `Npgsql.EntityFrameworkCore.PostgreSQL`. Needs PostgreSQL 12 or later, with
