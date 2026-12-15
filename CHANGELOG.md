@@ -7,6 +7,9 @@ in `PublicAPI.*.txt`) needs a new major version. A change to the folding is call
 
 ## [Unreleased]
 
+### Changed
+- Every source file holds one type, checked by a new test. No change to the public API.
+
 ### Removed
 - **Breaking:** .NET 8 is no longer a target, since its support ended on 10 November 2026. The package now targets .NET 10 and 11. The EF Core 8 provider pins are gone; .NET 10 uses `Npgsql.EntityFrameworkCore.PostgreSQL` 10 and .NET 11 uses 11.
 

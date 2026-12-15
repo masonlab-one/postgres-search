@@ -34,14 +34,3 @@ internal sealed class PostgresSearchOptionsExtension : IDbContextOptionsExtensio
             debugInfo["MasonLab:PostgresSearch"] = "1";
     }
 }
-
-internal sealed class SearchConventionSetPlugin : IConventionSetPlugin
-{
-    public ConventionSet ModifyConventions(ConventionSet conventionSet)
-    {
-        // Before EF Core's own finalizing conventions, which number duplicate index names.
-        conventionSet.ModelFinalizingConventions.Insert(0, new IdentifierIndexNameConvention());
-        conventionSet.ModelFinalizingConventions.Add(new SearchColumnsConvention());
-        return conventionSet;
-    }
-}
