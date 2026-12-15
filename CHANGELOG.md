@@ -7,6 +7,9 @@ in `PublicAPI.*.txt`) needs a new major version. A change to the folding is call
 
 ## [Unreleased]
 
+### Changed
+- Every source file holds one type, checked by a new test. No change to the public API.
+
 ## [0.1.1] - 2026-12-14
 
 ### Fixed
