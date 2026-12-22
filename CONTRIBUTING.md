@@ -40,5 +40,5 @@ The full release flow, with the checks each step runs, is in [RELEASING.md](http
 1. Move every line from `PublicAPI.Unshipped.txt` into `PublicAPI.Shipped.txt` (keep the `#nullable enable` header in
    both). Previews before 1.0.0 may keep them unshipped.
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the new version and date, and add a fresh `[Unreleased]` section.
-3. Merge to `main`, then create a release with a tag `vX.Y.Z` on `main`. The `release` workflow tests, packs and
-   publishes to nuget.org after the `nuget` environment approval.
+3. Merge to `main`, then create a release with a tag `vX.Y.Z` on `main`. The `release` workflow tests and packs,
+   then publishes to nuget.org after the `nuget` environment approval.
