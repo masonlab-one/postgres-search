@@ -12,6 +12,8 @@ Thanks for helping. A few rules keep the package small and dependable:
 4. **Folding.** A change to `ArabicScriptFolding` changes stored columns: say so in the changelog, since apps must add a
    migration to pick it up.
 5. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
+6. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 No contributor licence agreement is needed: contributions are accepted under the project's MIT OR Apache-2.0 licence.
 
