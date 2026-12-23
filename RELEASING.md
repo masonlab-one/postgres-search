@@ -41,3 +41,4 @@ sequenceDiagram
 - The release workflow refuses tags that are not on `main` or have no section in `CHANGELOG.md`.
 - The `nuget` environment needs a maintainer's approval before anything is published.
 - A version on nuget.org cannot be deleted, only unlisted. Use a new version to fix a bad release.
+- After a release is published, the `issues` workflow comments the version on every issue fixed in it and closes them.
